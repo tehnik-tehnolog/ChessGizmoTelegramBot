@@ -11,7 +11,9 @@ from typing import Union
 import asyncio
 import io
 
-from chess_gizmo_functions import PlayerInfo, PopulateDB, ChessStorage, HOST, USER, PASSWORD, TGBotDataGenerator, check_database_exists
+from chessgizmo import PlayerInfo, PopulateDB, check_database_exists, ChessStorage
+from telegram_bot_data_generator import TGBotDataGenerator
+
 
 load_dotenv()
 API_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN')
@@ -99,7 +101,8 @@ async def handle_game_type(event: Union[types.Message, types.CallbackQuery], sta
     nickname = data.get('nickname')
     blitz_num = data.get('blitz_num')
     rapid_num = data.get('rapid_num')
-    game_type_keyboard = GameTypeKeyboard(blitz_num=blitz_num, rapid_num=rapid_num).keyboard
+    num_games = int(os.getenv('NUM_GAMES'))
+    game_type_keyboard = GameTypeKeyboard(blitz_num=blitz_num, rapid_num=rapid_num, max_num_games=num_games).keyboard
     player_info_list = [nickname, blitz_num, rapid_num]
     if isinstance(event, types.Message):
         await event.answer(

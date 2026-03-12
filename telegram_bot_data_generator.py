@@ -1,13 +1,15 @@
 from typing import Literal
+from dotenv import load_dotenv
+import os
 import pandas as pd
 from stockfish import Stockfish
 import matplotlib
-
 matplotlib.use('Agg')
-from chessgizmo.chess_data_fetch import ChesscomData
-from chessgizmo.postgresql_interaction import PopulateDB
-from chessgizmo.graph_visualization import *
-from chessgizmo.models import ChessModel
+
+from chessgizmo import ChesscomData, PopulateDB, ChessModel
+from chessgizmo.graph_visualization import ChessStorage, OpeningTree, HeatBoard, MarkedRaincloud, VersusViolin, AchievementsReport
+
+load_dotenv()
 
 
 class TGBotDataGenerator:
@@ -22,7 +24,7 @@ class TGBotDataGenerator:
         self.game_type = game_type
         self.main_rating = rating
         self.calculate = calculate
-        self.knight_bishop_coeff = 1.414423530036545643390348864151  # 1.5186327354661347360987111933486 - 1.3102143246069565506819865349535
+        self.knight_bishop_coeff = 1.4144
 
         self.df_users = pd.DataFrame({'username': [self.nickname], 'num_games': [self.blitz_num + self.rapid_num]})
         self.chess_games_info = pd.DataFrame()
@@ -33,8 +35,7 @@ class TGBotDataGenerator:
         self.all_db_name = f'chess_{self.game_type}'
         self.player_sql_db = PopulateDB(self.player_db_name)
 
-        self.stockfish = Stockfish(
-            path=r'C:\Games\ChessGizmoProject\stockfish_with_avx2\stockfish/stockfish-windows-x86-64-avx2.exe')
+        self.stockfish = Stockfish(path=os.getenv('STOCKFISH_PATH'))
 
         if self.calculate:
             self.generate_chess_data()

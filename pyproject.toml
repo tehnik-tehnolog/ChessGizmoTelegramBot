@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chessgizmo-bot"
+version = "0.1.0"
+description = "Telegram bot interface for ChessGizmo data analysis library."
+authors = [
+  { name = "tehnik-tehnolog", email = "pavelkos91011@gmail.com" }
+]
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Communications :: Chat",
+]
+
+dependencies = [
+    "aiogram>=3.0.0",
+    "python-dotenv",
+    "pandas",
+    "stockfish",
+    "matplotlib",
+    "chessgizmo @ git+https://github.com/tehnik-tehnolog/ChessGizmoProject.git",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["*"]
