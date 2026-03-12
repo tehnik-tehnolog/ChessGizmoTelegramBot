@@ -2,6 +2,8 @@ from typing import Literal
 from dotenv import load_dotenv
 import os
 import pandas as pd
+import numpy as np
+import chess
 from stockfish import Stockfish
 import matplotlib
 matplotlib.use('Agg')
@@ -249,9 +251,13 @@ class TGBotDataGenerator:
                             main_rating=self.main_rating, username=self.nickname, game_phase=game_phase,
                             storage=storage)
         VersusViolin(username=self.nickname, sample=self.get_pieces_versus_sample(), storage=storage)
+        achicode = self.get_achicode()
         AchievementsReport(username=self.nickname,
                            win_rating=rating_dict[1.0], draw_rating=rating_dict[0.5], lose_rating=rating_dict[0.0],
-                           achicode=self.get_achicode(), language=self.language, storage=storage)
+                           achicode=achicode, language='EN_en', storage=storage)
+        AchievementsReport(username=self.nickname,
+                           win_rating=rating_dict[1.0], draw_rating=rating_dict[0.5], lose_rating=rating_dict[0.0],
+                           achicode=achicode, language='RU_ru', storage=storage)
         return style_dict
 
 

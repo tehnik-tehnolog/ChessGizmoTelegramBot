@@ -297,7 +297,7 @@ async def handle_style_report(message: types.Message, state: FSMContext):
     ])
 
     # 5. Sending Achievements Report
-    achievements = await get_photo('AchievementsReport.png')
+    achievements = await get_photo(f'AchievementsReport_{language}.png')
     await message.answer_photo(
         photo=achievements,
         caption=style_messages['achievements_report']
