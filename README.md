@@ -1,10 +1,10 @@
 # ChessGizmoTelegramBot
 <p align="center">
-  <a href="#chessgizmo-en">English</a> | 
-  <a href="#chessgizmo-ru">Русский</a>
+  <a href="#Description">English</a> | 
+  <a href="#Описание">Русский</a>
 </p>
 
-<span id="chessgizmo-en"></span>
+## Description
 
 A Telegram bot that analyzes a user's Chess.com games, determines their playing style (by comparing them to great chess players), and generates detailed visual reports (heat maps, opening trees, and diagrams).
 
@@ -164,7 +164,7 @@ tehnik-tehnolog  📧 pavelkos91011@gmail.com
 
 ---
 
-<span id="chessgizmo-ru"></span>
+## Описание
 
 Телеграм-бот, который анализирует партии пользователя с Chess.com, определяет стиль игры (сравнивая с великими шахматистами) и генерирует подробные визуальные отчеты (тепловые карты, деревья дебютов и диаграммы).
 
